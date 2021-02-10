@@ -8,22 +8,48 @@
             integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" 
             crossorigin="anonymous">
         </script>
-            
+        <style>
+            .cls1 {
+                width: 300px;
+                height: 100px;
+                background-color: blue;
+                color:white;
+            }
+        </style>
         <script>
             $(document).ready(function() {
-                // input 창에 커서가 가면 배경을 blue로
-                $("#name").focus(function() {
-                    $(this).css("background-color", "blue");
+                // text를 변경해줍니다.
+                $("#btn1").click(function() {
+                    $("#div1").append("new Text")
                 })
-                // input 창에서 커서가 나가면 qoruddmf Red로
-                $("#name").blur(function() {
-                    $(this).css("background-color", "red");
+                // html을 변경해줍니다.
+                $("#btn2").click(function() {
+                    $("#div1").html("<b>Button</b> Click")
+                })
+                // attribute를 변경해 줍니다.
+                // class도 attribute이므로 변경해줄 수 있죠.
+                $("#btn3").click(function() {
+                    $("#div1").attr({
+                        "class": "cls1"
+                    })
+                })
+                // callback 함수를 사용해서 변경해줄 수도 있습니다.
+                // callback 함수의 인자는 i, originalText인데
+                // i: 해당 요소 내에 있는 요소들의 순번
+                // originalText: 원래 작성되어 있는 text
+                $("#btn4").click(function() {
+                    $("#ol1").html(
+                        function(i, originalText) {
+                            return originalText + "<li>" + "text"+ + i + "</li>"
+                        }
+                    )
                 })
             });
         </script>
     </head>
     <body>
-        <label for="name">Name: </label>
-        <input type="text" id="name">
+        <div id="div1"></div>
+        <button id="btn1">Append Text</button>
+
     </body>
 </html>
