@@ -9,50 +9,58 @@
             crossorigin="anonymous">
         </script>
         <style>
-            .blue {
-                background-color: blue;
-                color:white;
-            }
-            .red {
-                background-color: red;
-                color:white;
-            }
-            .green {
-                background-color: green;
-                color:white;
+            div {
+                padding: 10px;
+                margin: 10px;
+                border: solid 1px;
             }
         </style>
         <script>
             $(document).ready(function() {
                 $("#btn1").click(function() {
-                    // #div1 내에 새로운 p 요소를 추가해줍니다.
-                    $("#div1").addClass("blue")
+                    // first(0): first 요소
+                    $("div").first().css({
+                        "border": "solid 10px"
+                    })
                 })
                 $("#btn2").click(function() {
-                    // #div1 내에 새로운 p 요소를 추가해줍니다.
-                    $("#div1").addClass("red")
+                    // last(0): last 요소
+                    $("div").last().css({
+                        "border": "solid 10px"
+                    })
                 })
                 $("#btn3").click(function() {
-                    // #div1 내에 새로운 p 요소를 추가해줍니다.
-                    $("#div1").removeClass("blue")
+                    // eq(0): 0번째 요소
+                    $("div").eq(3).css({
+                        "border": "solid 10px"
+                    })
                 })
                 $("#btn4").click(function() {
-                    // #div1 내에 새로운 p 요소를 추가해줍니다.
-                    $("#div1").removeClass("red")
+                    // filter(".cls1"): ".cls1"인 요소들만 filter
+                    $("div").filter(".cls1").css({
+                        "border": "solid 10px"
+                    })
                 })
                 $("#btn5").click(function() {
-                    $("#div1").toggleClass("green")
+                    // not(".cls1"): cls1이 아닌 것들만
+                    $("div").not(".cls1").css({
+                        "border": "solid 10px"
+                    })
                 })
             });
         </script>
     </head>
     <body>
-        <button id="btn1">Add Blue Class</button>
-        <button id="btn2">Add Red Class</button>
-        <button id="btn3">Remove Blue Class</button>
-        <button id="btn4">Remove Red Class</button>
-        <button id="btn5">Toggle Green Class</button>
-        <div id="div1">Target Text</div>
-        
+        <button id="btn1">first div</button>
+        <button id="btn2">last div</button>
+        <button id="btn3">4th div</button>
+        <button id="btn4">div with cls1</button>
+        <button id="btn5">div not cls1</button>
+        <div>div1</div>
+        <div>div2</div>
+        <div class="cls1">div3 class="cls1"</div>
+        <div>div4</div>
+        <div>div5</div>
+        <div>div6</div>
     </body>
 </html>
