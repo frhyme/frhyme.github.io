@@ -11,13 +11,22 @@ void print_arr(int* arr, int arr_size) {
     }
     printf("\n");
 }
+
 void swap_int(int* a, int*b) {
+    // a, b에 들어 있는 값을 교환하는 함수
     int temp;
     temp = *a;
     *a = *b;
     *b = temp;
 }
+
 void merge(int* arr, int l1, int r1, int l2, int r2) {
+    /*
+    - l1부터 r1까지는 정렬된 array 
+    - 마찬가지로, l2부터 r2까지 정렬된 array
+    - 이 en array를 함께 읽으면서 가장 작은 놈을 찾고 얘를 temp_arr에 잠시 넣어준 다음
+    다시 arr에 넣어준다. 따라서, array의 길이 만큼의 메모리 공간이 필요하다.
+    */
     int temp_arr_size = r2 - l1 + 1;
     int* temp_arr = (int*) malloc(sizeof(int) * temp_arr_size);
     int i = l1;
@@ -55,6 +64,9 @@ void merge(int* arr, int l1, int r1, int l2, int r2) {
 void merge_sort(int* arr, int l, int r) {
     int size = r - l + 1;
     if (size > 2) {
+        /*
+        - 
+        */
         int p = (r + l) / 2;
         merge_sort(arr, l, p);
         merge_sort(arr, p + 1, r);
