@@ -18,13 +18,13 @@ permalink: "/baseball/baseball_pythagorean/"
 - 다음의 방식으로 간단하게 계산합니다. X에는 2가 보통 오는데, 기존 시즌 데이터를 활용해서 회귀분석을 해본 결과 1.82가 적합하다는 의견도 있죠. 
 
 $$
-Exp. Win% = RS(Run Scored)^X / (RS^X+RA(Run ALlowed)^X)
+Exp. Win\% = RS(Run Scored)^X / (RS^X+RA(Run ALlowed)^X)
 $$
 
 - 또 그래서 정확한 X는 다음의 방식으로 구하는 경우도 있습니다. 물론 복잡해지기 때문에, 저는 그냥 1.87을 곱하기로 합니다. 
 
 $$
-X = ((RS+RA) / G)^(0.287)
+X = ((RS+RA) / G)^{0.287}
 $$
 
 
