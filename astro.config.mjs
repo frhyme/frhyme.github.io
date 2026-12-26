@@ -14,8 +14,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    ...unified({
-      remarkPlugins: [remarkMath],
+    processor: unified({
+      // kramdown(Jekyll) semantics: only $$...$$ is math; single $ stays literal text.
+      remarkPlugins: [[remarkMath, { singleDollarTextMath: false }]],
       rehypePlugins: [[rehypeKatex, { strict: false }]],
     }),
     shikiConfig: {
