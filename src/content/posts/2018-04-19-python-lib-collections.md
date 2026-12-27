@@ -214,8 +214,8 @@ print("difference:", set(lst1).difference([1,2,3,4]))
 
 ```python
 import datetime
-dict1 = {"name":"original", "phone":123, "birth":datetime.date(1986, 11, 18)}
-dict1[datetime.date(1986, 11, 18)]="birth"
+dict1 = {"name":"original", "phone":123, "birth":datetime.date(2000, 1, 1)}
+dict1[datetime.date(2000, 1, 1)]="birth"
 
 for item in dict1.items():
     print(item)
@@ -225,20 +225,20 @@ for k in dict1.keys():
 print()
 print(dict1.keys())
 print(list(dict1.keys())[0])
-print( datetime.date(1986, 11, 18) in dict1 )
+print( datetime.date(2000, 1, 1) in dict1 )
 ```
 
     ('name', 'original')
     ('phone', 123)
-    (datetime.date(1986, 11, 18), 'birth')
-    ('birth', datetime.date(1986, 11, 18))
+    (datetime.date(2000, 1, 1), 'birth')
+    ('birth', datetime.date(2000, 1, 1))
 
     name: original
     phone: 123
-    1986-11-18: birth
-    birth: 1986-11-18
+    2000-01-01: birth
+    birth: 2000-01-01
 
-    dict_keys(['name', 'phone', datetime.date(1986, 11, 18), 'birth'])
+    dict_keys(['name', 'phone', datetime.date(2000, 1, 1), 'birth'])
     name
     True
 
@@ -257,9 +257,9 @@ print("dict_by_copy:", dict_by_copy)
 print("dict_by_assignment:", dict_by_assignment)
 ```
 
-    original dict: {'name': 'original', 'phone': 123, datetime.date(1986, 11, 18): 'birth', 'birth': datetime.date(1986, 11, 18)}
+    original dict: {'name': 'original', 'phone': 123, datetime.date(2000, 1, 1): 'birth', 'birth': datetime.date(2000, 1, 1)}
     cleared_dict1: {}
-    dict_by_copy: {'name': 'original', 'phone': 123, datetime.date(1986, 11, 18): 'birth', 'birth': datetime.date(1986, 11, 18)}
+    dict_by_copy: {'name': 'original', 'phone': 123, datetime.date(2000, 1, 1): 'birth', 'birth': datetime.date(2000, 1, 1)}
     dict_by_assignment: {}
 
 ## collections - High performance container data types
@@ -382,7 +382,7 @@ import datetime
 
 Profile = collections.namedtuple("profile", ["name", "phone", "birth"])
 # typename, fieldnames
-p1 = Profile("shlee", "01074858611", datetime.date(1986, 11, 18))
+p1 = Profile("shlee", "01012345678", datetime.date(2000, 1, 1))
 
 print(type(p1))
 print(p1._fields)
@@ -399,13 +399,13 @@ print(dict1)
 
     <class '__main__.profile'>
     ('name', 'phone', 'birth')
-    profile(name='shlee', phone='01074858611', birth=datetime.date(1986, 11, 18))
+    profile(name='shlee', phone='01012345678', birth=datetime.date(2000, 1, 1))
     shlee
-    01074858611
-    1986-11-18
+    01012345678
+    2000-01-01
 
     <class 'collections.OrderedDict'>
-    OrderedDict([('name', 'shlee'), ('phone', '01074858611'), ('birth', datetime.date(1986, 11, 18))])
+    OrderedDict([('name', 'shlee'), ('phone', '01012345678'), ('birth', datetime.date(2000, 1, 1))])
 
 
 ## collections.defaultdict
